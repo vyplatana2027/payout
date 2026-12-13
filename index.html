@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виплата — подати заявку</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:480px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:#8b949e;font-size:14px;margin-bottom:18px;line-height:1.45}
+  .limits{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;margin-bottom:20px;font-size:14px}
+  .limits b{color:#3fb950}
+  .limits .max{color:#f0883e}
+  label{display:block;font-size:13px;color:#8b949e;margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:15px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#58a6ff}
+  textarea{resize:vertical;min-height:70px}
+  .hint{font-size:12px;color:#6e7681;margin-top:5px}
+  .err{font-size:13px;color:#f85149;margin-top:8px;display:none}
+  .agree{display:flex;gap:9px;align-items:flex-start;margin-top:18px;font-size:13px;color:#8b949e;line-height:1.4}
+  .agree input{width:18px;height:18px;flex:0 0 18px;margin-top:1px}
+  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#238636;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  button:active{background:#2ea043}
+  .ok{display:none;background:#12261e;border:1px solid #238636;border-radius:12px;padding:16px;margin-bottom:18px;font-size:14px;color:#3fb950;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="ok" id="ok">Заявку прийнято. Ми зв'яжемось з тобою найближчим часом.</div>
+
+  <h1>Виплата</h1>
+  <div class="sub">Заповни форму — заявка піде напряму на розгляд. Рішення приходить у Telegram або на пошту.</div>
+
+  <div class="limits">
+    Мінімальна сума: <b>800 ₴</b><br>
+    Максимальна сума: <span class="max">3000 ₴</span>
+  </div>
+
+  <form id="form" action="https://formsubmit.co/nazadpsoapapa@gmail.com" method="POST">
+
+    <input type="hidden" name="_subject" value="Нова заявка на виплату">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://vyplatana2027.github.io/payout/?ok=1">
+
+    <label for="name">ПІБ</label>
+    <input id="name" name="ПІБ" required placeholder="Прізвище Ім'я По батькові">
+
+    <label for="phone">Телефон або Telegram</label>
+    <input id="phone" name="Контакт" required placeholder="+380..." inputmode="tel">
+
+    <label for="email">Email (необов'язково)</label>
+    <input id="email" name="Email" type="email" placeholder="для відповіді">
+
+    <label for="cat">Категорія</label>
+    <select id="cat" name="Категорія" required>
+      <option value="" disabled selected>Обери категорію</option>
+      <option>Військовослужбовець</option>
+      <option>Сім'я військового</option>
+      <option>Малозабезпечена сім'я</option>
+      <option>Особа з інвалідністю</option>
+      <option>ВПО</option>
+      <option>Пенсіонер</option>
+      <option>Інше</option>
+    </select>
+
+    <label for="sum">Сума, ₴</label>
+    <input id="sum" name="Сума" type="number" min="800" max="3000" step="50" required placeholder="800 – 3000" inputmode="numeric">
+    <div class="hint">Від 800 до 3000 гривень</div>
+
+    <label for="card">Реквізити (номер картки)</label>
+    <input id="card" name="Реквізити" required placeholder="0000 0000 0000 0000" inputmode="numeric">
+
+    <label for="note">Коментар</label>
+    <textarea id="note" name="Коментар" placeholder="Коротко про ситуацію, за потреби"></textarea>
+
+    <div class="agree">
+      <input type="checkbox" id="agree" required>
+      <label for="agree" style="margin:0">Погоджуюсь на обробку даних для нарахування виплати</label>
+    </div>
+
+    <div class="err" id="err"></div>
+
+    <button type="submit">Подати заявку</button>
+  </form>
+</div>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get('ok')) document.getElementById('ok').style.display = 'block';
+
+  const form = document.getElementById('form');
+  const sum = document.getElementById('sum');
+  const err = document.getElementById('err');
+
+  form.addEventListener('submit', e => {
+    const v = Number(sum.value);
+    if (!v || v < 800 || v > 3000) {
+      e.preventDefault();
+      err.textContent = 'Сума має бути від 800 до 3000 ₴';
+      err.style.display = 'block';
+      sum.focus();
+    }
+  });
+</script>
+</body>
+</html>
